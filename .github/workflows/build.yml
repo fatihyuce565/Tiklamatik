@@ -6,20 +6,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Zip'i ac
-        run: unzip -o Tiklamatik.zip -d proje
-      - name: APK derle
-        working-directory: proje/Tiklamatik
-        run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon
-      - name: Adlandir
-        run: cp proje/Tiklamatik/app/build/outputs/apk/release/*.apk Tiklamatik.apk
-      - uses: actions/upload-artifact@v4
+      - name: Derle
+        run: |
+          ls -la
+          unzip -o Tiklamatik.zip -d proje
+          cd "$(dirname "$(find proje -name gradlew | head -1)")"
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/*.apk "$GITHUB_WORKSPACE/Tiklamatik.apk"
+      - uses: actions/upload-artifact@v5
         with:
           name: Tiklamatik-APK
           path: Tiklamatik.apk
